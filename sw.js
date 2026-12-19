@@ -1,5 +1,5 @@
 // Offline režim: stránka a knihovny se uloží do telefonu, mapové dlaždice podle toho, co si prohlédneš.
-const APP = "rim-app-v1";
+const APP = "rim-app-v2";
 const RUNTIME = "rim-runtime-v1";
 const TILES = "rim-tiles-v1";
 const SKIP = ["firestore.googleapis.com", "firebaseinstallations.googleapis.com", "identitytoolkit.googleapis.com"];
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
   // Stránka: nejdřív síť (nová verze), bez signálu uložená kopie
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req).then((r) => { const copy = r.clone(); caches.open(APP).then((c) => c.put("./index.html", copy)); return r; })
+      fetch(req, { cache: "no-store" }).then((r) => { const copy = r.clone(); caches.open(APP).then((c) => c.put("./index.html", copy)); return r; })
         .catch(() => caches.match("./index.html"))
     );
     return;
