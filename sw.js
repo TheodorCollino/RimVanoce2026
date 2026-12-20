@@ -1,5 +1,5 @@
 // Offline režim: stránka a knihovny se uloží do telefonu, mapové dlaždice podle toho, co si prohlédneš.
-const APP = "rim-app-v2";
+const APP = "rim-app-v3";
 const RUNTIME = "rim-runtime-v1";
 const TILES = "rim-tiles-v1";
 const SKIP = ["firestore.googleapis.com", "firebaseinstallations.googleapis.com", "identitytoolkit.googleapis.com"];
